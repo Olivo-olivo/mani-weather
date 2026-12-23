@@ -12,12 +12,30 @@
 <link rel="icon" type="image/svg+xml" href="./icon.svg">
 <link rel="apple-touch-icon" href="./icons/icon-192.png">
 <title>Mani Weather · Agios Nikolaos Area</title>
-<link rel="stylesheet" href="./style.css?v=36">
+<link rel="stylesheet" href="./style.css?v=37">
 </head>
 <body>
 <div class="wrap">
 <main class="panel">
 <header class="top"><div><div class="eyebrow">MANI METEOROLOGICAL OBSERVATORY</div><h1>Agios Nikolaos Area <span class="loc">· Messinia</span></h1><div id="stamp" class="stamp">Contacting forecast service…</div></div><button type="button" id="refresh" class="refresh" title="Refresh the weather forecast" aria-label="Refresh the weather forecast">↻</button></header>
+<div id="christmasBanner" class="christmas-banner" hidden>
+<svg viewBox="0 0 128 78" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="hull" x2="0" y2="1"><stop stop-color="#a9573c"/><stop offset="1" stop-color="#6c342d"/></linearGradient><radialGradient id="warm"><stop stop-color="#ffd793" stop-opacity=".7"/><stop offset="1" stop-color="#ffd793" stop-opacity="0"/></radialGradient></defs>
+<circle cx="62" cy="39" r="35" fill="url(#warm)" opacity=".25"/><g fill="#f5d492"><circle cx="12" cy="13" r="1"/><circle cx="108" cy="11" r="1.3"/><circle cx="118" cy="28" r=".8"/><path d="M20 6v9M15.5 10.5h9" stroke="#f9dca4" stroke-width=".9" stroke-linecap="round"/></g>
+<path d="M70 52V8M70 8l-4 5M70 8l4 5" stroke="#cfb081" stroke-width="1.6" stroke-linecap="round"/>
+<path d="M69 9L18 46M72 10l39 37" fill="none" stroke="#e0b774" stroke-width=".8"/>
+<g fill="#ffe0a1" stroke="#fbd181" stroke-width=".4"><circle cx="22" cy="43" r="2.1"/><circle cx="31" cy="36" r="2.1"/><circle cx="40" cy="30" r="2.1"/><circle cx="49" cy="23" r="2.1"/><circle cx="59" cy="16" r="2.1"/><circle cx="70" cy="9" r="2.1"/><circle cx="80" cy="18" r="2.1"/><circle cx="89" cy="27" r="2.1"/><circle cx="98" cy="36" r="2.1"/><circle cx="109" cy="46" r="2.1"/></g>
+<path d="M72 12q8 2 17-1l-1 10q-10 1-16-3z" fill="#3778b8"/><path d="M72 14q8 2 17-1M72 18q8 2 16-1" stroke="#f3eee1" stroke-width="1.5"/>
+<path d="M84 49V36h15l8 13" fill="#b7c9c7" stroke="#9caa9c" stroke-width="1"/><path d="M81 36h21" stroke="#d8b778" stroke-width="2" stroke-linecap="round"/><path d="M89 39h8v6h-8z" fill="#f5c772"/>
+<!-- Santa is seated beside the mast, facing forward -->
+<path d="M39 49q1-15 12-15 11 0 13 15" fill="#bb3c37" stroke="#91302e" stroke-width="1.1"/>
+<path d="M42 46l17 0" stroke="#f4eae0" stroke-width="3" stroke-linecap="round"/>
+<circle cx="51" cy="28" r="7.2" fill="#f4c4a4"/><path d="M43 29q1 4 4 3 4 5 8 0 3 1 4-3-1 11-8 12-8-2-8-12" fill="#f4eee2"/>
+<path d="M43 25q1-12 9-12 9 0 12 8l-8-1-2 4z" fill="#c63d39"/><path d="M43 25q6-3 14 0" stroke="#fbf0e1" stroke-width="3.5" stroke-linecap="round"/><circle cx="64" cy="21" r="2.8" fill="#fbf0e1"/><circle cx="48" cy="28" r=".8" fill="#43352d"/><circle cx="54" cy="28" r=".8" fill="#43352d"/>
+<path d="M9 47q27 8 108 0l-10 13q-8 9-37 10H38q-19-2-24-12z" fill="url(#hull)" stroke="#d3ae79" stroke-width="1.2"/><path d="M10 47q27 7 107 0" stroke="#f3daac" stroke-width="3" stroke-linecap="round"/><path d="M15 55q48 6 96-1" stroke="#d5b47b" stroke-width="1.4"/>
+<g fill="#f9dba1"><circle cx="23" cy="56" r="1.2"/><circle cx="32" cy="57.7" r="1.2"/><circle cx="41" cy="58.5" r="1.2"/><circle cx="50" cy="59" r="1.2"/><circle cx="59" cy="59.2" r="1.2"/><circle cx="68" cy="59" r="1.2"/><circle cx="77" cy="58.5" r="1.2"/><circle cx="86" cy="57.8" r="1.2"/><circle cx="95" cy="57" r="1.2"/><circle cx="104" cy="55.8" r="1.2"/></g>
+<path d="M4 70q12-2 24 0t24 0 24 0 24 0 23 0M20 74h18m10 0h19m10 0h24" stroke="#6fabbc" fill="none" opacity=".7" stroke-width="1" stroke-linecap="round"/></svg>
+<div class="christmas-copy"><strong lang="el">Καλά Χριστούγεννα!</strong><span>Season’s greetings from Mani</span></div>
+</div>
 <div id="status" class="status"><span class="dot busy"></span><span>Loading the latest forecast</span></div>
 <div class="daylight" role="group" aria-label="Today’s sunrise and sunset, Greek time">
 <span class="solar-event" id="sunriseEvent" title="Sunrise · Greek time"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path d="M3 18h18M6 15a6 6 0 0 1 12 0M12 2v7m-3-4 3-3 3 3M3 10l2 1m14 0 2-1M2 14h1m18 0h1"/></svg><time id="sunriseTime" aria-label="Sunrise unavailable">—:—</time></span>
@@ -82,6 +100,7 @@
 <script src="./vendor/astronomy-2.1.19.min.js" defer></script>
 <script src="./moon.js?v=2" defer></script>
 <script src="./app.js?v=39" defer></script>
+<script src="./holiday.js?v=1" defer></script>
 <script src="./pwa.js?v=3" defer></script>
 </body></html>
 

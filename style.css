@@ -103,3 +103,12 @@
 
 .daylight{display:flex;align-items:center;justify-content:flex-start;gap:20px;margin:12px 0 -6px;color:var(--muted);font-size:12px;font-variant-numeric:tabular-nums;line-height:1.4}
 .solar-event{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}.solar-event svg{fill:none;stroke:#e9bd7c;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;flex:none}
+
+/* Seasonal ornament; independent of forecast display and interactions. */
+.christmas-banner{display:flex;align-items:center;gap:9px;padding:3px 8px;margin:10px 0 3px;background:linear-gradient(110deg,#123044,#25414b80);border:1px solid #b29a6a80;border-radius:12px}
+.christmas-banner[hidden]{display:none!important}
+.christmas-banner svg{width:89px;height:55px;flex:0 0 89px}
+.christmas-copy{min-width:0}
+.christmas-copy strong{font-size:13px;line-height:1.4;font-weight:650;color:#ffe4af;display:block}
+.christmas-copy span{font-size:11px;line-height:1.4;color:#bad5e0;display:block;margin-top:2px}
+@media(max-width:360px){.christmas-banner svg{width:77px;flex-basis:77px;height:48px}.christmas-copy strong{font-size:12px}}
